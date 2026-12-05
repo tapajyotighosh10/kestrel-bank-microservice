@@ -72,16 +72,26 @@
 ### 3.1 User Service (`user_db`)
 ```sql
 CREATE TABLE users (
-    id              UUID PRIMARY KEY,
-    full_name       VARCHAR(100) NOT NULL,
-    email           VARCHAR(120) UNIQUE NOT NULL,
-    phone           VARCHAR(15) UNIQUE NOT NULL,
-    password_hash   VARCHAR(255) NOT NULL,
-    kyc_status      VARCHAR(20) NOT NULL DEFAULT 'PENDING', -- PENDING, VERIFIED, REJECTED
-    kyc_doc_s3_key  VARCHAR(255),
-    two_fa_enabled  BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    id                UUID PRIMARY KEY,
+    customer_id       VARCHAR(20) UNIQUE NOT NULL, -- e.g. KSTL-CIF-104892
+    full_name         VARCHAR(100) NOT NULL,
+    email             VARCHAR(120) UNIQUE NOT NULL,
+    phone             VARCHAR(15) UNIQUE NOT NULL,
+    date_of_birth     DATE NOT NULL,
+    pan_number        VARCHAR(10) UNIQUE NOT NULL, -- Masked in API responses
+    address_line      VARCHAR(255) NOT NULL,
+    city              VARCHAR(80) NOT NULL,
+    state             VARCHAR(80) NOT NULL,
+    pin_code          VARCHAR(6) NOT NULL,
+    occupation        VARCHAR(30) NOT NULL, -- SALARIED, SELF_EMPLOYED, BUSINESS, STUDENT
+    income_bracket    VARCHAR(30) NOT NULL, -- BELOW_5L, FROM_5L_TO_10L, FROM_10L_TO_25L, ABOVE_25L
+    password_hash     VARCHAR(255) NOT NULL,
+    kyc_status        VARCHAR(20) NOT NULL DEFAULT 'PENDING', -- PENDING, VERIFIED, REJECTED
+    kyc_doc_s3_key    VARCHAR(255),
+    two_fa_enabled    BOOLEAN NOT NULL DEFAULT FALSE,
+    terms_accepted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
@@ -219,7 +229,7 @@ All endpoints MUST return this unified wrapper:
 ```
 
 ### 4.1 User Service (`:9001`)
-* `POST /auth/register` — Request: `{ fullName, email, phone, password }` → `201 Created`
+* `POST /auth/register` — Request: `{ fullName, email, phone, dateOfBirth, password, panNumber, addressLine, city, state, pinCode, occupation, incomeBracket, acceptedTerms }` → `201 Created` (assigns `KSTL-CIF-XXXXXX` & masks PAN)
 * `POST /auth/login` — Request: `{ email, password }` → `200 OK` `{ accessToken, refreshToken, user }`
 * `GET /users/me` — Returns logged-in user profile & KYC status.
 * `POST /users/kyc` — Multipart file upload (stored in AWS S3), updates `kyc_status`.
