@@ -1,0 +1,2 @@
+﻿# Development profile configuration for account-service
+# Datasource, JPA, Eureka, and Kafka settings will be added as we build this service.

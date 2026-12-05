@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/user_db
+    username: kestrel
+    password: kestrel_dev_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  # Base64-encoded 256-bit secret for local dev (override via env/Secrets Manager in prod)
+  secret: ${JWT_SECRET:a2VzdHJlbC1iYW5rLWRldi1qd3Qtc2VjcmV0LWtleS0yMDI2LW11c3QtYmUtMzItYnl0ZXM=}
+  access-token-expiration-ms: 900000     # 15 minutes
+  refresh-token-expiration-ms: 604800000 # 7 days
+
+kyc:
+  storage-dir: ./uploads/kyc
