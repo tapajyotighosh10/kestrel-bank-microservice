@@ -1,0 +1,34 @@
+# Compiled Java / Maven build outputs
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Node / React / Vite UI
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+*.local
+
+# Local uploads & environment secrets
+**/uploads/
+.env
+.env.*
+!.env.example
+
+# IDEs (IntelliJ IDEA, VS Code, Eclipse)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS generated files
+.DS_Store
+Thumbs.db

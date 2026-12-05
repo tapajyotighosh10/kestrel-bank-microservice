@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/user_db
-    username: kestrel
-    password: kestrel_dev_password
+    username: postgres
+    password: ghosh
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:

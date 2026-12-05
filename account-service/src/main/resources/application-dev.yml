@@ -1,2 +1,24 @@
-﻿# Development profile configuration for account-service
-# Datasource, JPA, Eureka, and Kafka settings will be added as we build this service.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/account_db
+    username: postgres
+    password: ghosh
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  # Must match user-service secret for verifying Bearer JWTs
+  secret: ${JWT_SECRET:a2VzdHJlbC1iYW5rLWRldi1qd3Qtc2VjcmV0LWtleS0yMDI2LW11c3QtYmUtMzItYnl0ZXM=}
